@@ -35,10 +35,25 @@ public class EditorBO implements IEditorBO {
 		}
 	}
 
-	@Override
+@Override
 	public boolean updateFile(int id, String fileName, int pageNumber, String content) {
 		try {
-			return db.updateFileInDB(id, fileName, pageNumber, content);
+			// Phase A Fix: Auto-Save Trigger Logic
+			// Node 1: Calculate Word Count
+			int wordCount = 0;
+			if (content != null && !content.trim().isEmpty()) {
+				wordCount = content.trim().split("\\s+").length;
+			}
+
+			// Node 2: Decision (Check if > 500)
+			if (wordCount > 500) {
+				// Node 3: Save Action
+				return db.updateFileInDB(id, fileName, pageNumber, content);
+			} else {
+				// Node 4: Skip Save (Negative Path)
+				LOGGER.info("Auto-Save skipped. Word count " + wordCount + " is not > 500.");
+				return false; 
+			}
 		} catch (Exception e) {
 			e.printStackTrace();
 			LOGGER.error(e.getMessage());
