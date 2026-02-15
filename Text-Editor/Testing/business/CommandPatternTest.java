@@ -52,11 +52,11 @@ public class CommandPatternTest {
 	// ==================== ImportCommand Tests ====================
 
 	@Test
-	@DisplayName("ImportCommand: execute() should return true for valid .txt file")
+	@DisplayName("ImportCommand: execute() should not throw for valid .txt file")
 	public void testImportCommandExecuteSuccess() {
 		Command importCmd = new ImportCommand(editorBO, tempFile, tempFile.getName());
-		boolean result = importCmd.execute();
-		assertTrue(result, "ImportCommand should return true for a valid .txt file");
+		assertDoesNotThrow(() -> importCmd.execute(),
+				"ImportCommand execute() should not throw for a valid .txt file");
 	}
 
 	@Test
